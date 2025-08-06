@@ -1,0 +1,30 @@
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+     public static int count(int n){
+       int c=0;
+       while(n!=0){
+          c++;
+          n/=10;
+        }
+        return c;
+   }
+    public static int findsum(int n,int c){
+        int sum=0;
+        while (n!=0){
+            //int last=n%10;
+            sum+=Math.pow(n%10,c);
+            n/=10;
+        }
+        return sum;
+    }
+     public static void main(String[] args){
+         Scanner s=new Scanner (System.in);
+         int n=s.nextInt();
+         int c=count(n);
+         int f=findsum(n,c);
+         if(f==n) System.out.println("true");
+         else System.out.println("false");
+           }}
